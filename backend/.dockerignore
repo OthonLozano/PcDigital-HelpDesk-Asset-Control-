@@ -1,0 +1,5 @@
+﻿# Evita copiar dependencias locales ni secretos dentro de la imagen de Docker.
+node_modules
+.env
+tests
+*.log
