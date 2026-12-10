@@ -738,3 +738,41 @@ th {
   z-index: 50;
   animation: subirSuave 0.18s ease-out;
 }
+
+/* //raulhh
+   Estilos del boton para mostrar u ocultar la contraseña en el login; mantiene el icono alineado. */
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-wrap input {
+  width: 100%;
+  padding-right: 42px;
+}
+
+.btn-ver-password {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  min-height: auto;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 4px 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.btn-ver-password:hover {
+  color: #1e293b;
+  background: #f1f5f9;
+}

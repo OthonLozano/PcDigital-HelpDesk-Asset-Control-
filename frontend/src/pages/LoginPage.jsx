@@ -9,6 +9,9 @@ export default function LoginPage() {
   const navigate = useNavigate();
 
   const [modoRegistro, setModoRegistro] = useState(false);
+  //raulhh
+  // Estado para mostrar u ocultar la contraseña escrita en el login; ayuda a verificar el acceso.
+  const [mostrarPassword, setMostrarPassword] = useState(false);
   const [correo, setCorreo] = useState('');
   const [password, setPassword] = useState('');
   const [nombre, setNombre] = useState('');
@@ -114,13 +117,35 @@ export default function LoginPage() {
 
           <div className="campo">
             <label htmlFor="password">Contraseña</label>
+            <div className="password-wrap">
             <input
               id="password"
-              type="password"
+              type={mostrarPassword ? 'text' : 'password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Mínimo 6 caracteres"
             />
+            <button
+              type="button"
+              className="btn-ver-password"
+              onClick={() => setMostrarPassword((prev) => !prev)}
+              aria-label={mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+              title={mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+            >
+              {mostrarPassword ? (
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94" />
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.8 21.8 0 0 1-2.16 3.19" />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              )}
+            </button>
+          </div>
           </div>
 
           <button type="submit" className="btn-primario" disabled={cargando}>
